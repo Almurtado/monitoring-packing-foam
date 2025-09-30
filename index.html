@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta http-equiv="refresh" content="60"> <!-- Refresh setiap 5 menit -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard dengan Jam</title>
+  <style>
+    body, html { height:100%; margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial; }
+    /* Container iframe (Looker Studio) */
+    #content {
+      width:100%;
+      height:100vh;
+    }
+    /* Jam overlay */
+    #clock {
+        position: fixed;
+ 	Top: 130px;          /* posisikan di bawah */
+  	left: 55%;             /* center horizontal */
+  	transform: translateX(-50%);
+  	z-index: 9999;
+
+  	background: transparent;  /* kotak transparan */
+  	color: red;               /* teks merah */
+  	border: 3px solid black;  /* border hitam */
+  
+  	padding: 8px 12px;
+  	border-radius: 8px;
+  	font-size: 60px;
+  	font-weight: 600;
+  	text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* opsional: biar jam tetap terlihat jelas di background */
+    }
+  </style>
+</head>
+<body>
+  <!-- Iframe Looker Studio (ganti src dengan link report kamu yang di-publish) -->
+  <iframe id="content" src="https://lookerstudio.google.com/embed/reporting/59e67de2-4b46-4fea-944c-42491d2667fa/page/p_qn2boghavd" frameborder="0"></iframe>
+
+  <!-- Jam overlay -->
+  <div id="clock" aria-live="polite">--:--:--</div>
+
+  <script>
+    function two(n){ return n<10 ? '0'+n : n; }
+    function updateClock(){
+      const now = new Date();
+      const hh = two(now.getHours());
+      const mm = two(now.getMinutes());
+      const ss = two(now.getSeconds());
+      document.getElementById('clock').innerText = `${hh}:${mm}:${ss}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000); // update tiap detik
+  </script>
+</body>
+</html>
